@@ -1,25 +1,36 @@
-name: Catalog CI
+name: Catalog Service CI
 
 on:
   push:
     paths:
-      - 'catalog-service/**'
+      - "catalog-service/**"
   pull_request:
     paths:
-      - 'catalog-service/**'
+      - "catalog-service/**"
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - name: Use Node.js
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: "18"
+          cache: "npm"
+          cache-dependency-path: "catalog-service/package-lock.json"
+
       - name: Install dependencies
-        working-directory: ./catalog-service
+        working-directory: catalog-service
         run: npm install
-      - name: Build
-        working-directory: ./catalog-service
+
+      - name: Lint code
+        working-directory: catalog-service
+        run: npm run lint
+
+      - name: Build project
+        working-directory: catalog-service
         run: npm run build

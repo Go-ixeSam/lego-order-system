@@ -1,0 +1,23 @@
+name: Order CI
+
+on:
+  push:
+    paths:
+      - 'order-service/**'
+  pull_request:
+    paths:
+      - 'order-service/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Build with Gradle
+        working-directory: ./order-service
+        run: ./gradlew build

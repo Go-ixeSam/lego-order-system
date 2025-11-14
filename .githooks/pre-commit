@@ -1,0 +1,12 @@
+#!/bin/sh
+echo "🔍 Running NestJS lint before commit..."
+
+cd catalog-service
+
+npm run lint
+if [ $? -ne 0 ]; then
+  echo "❌ Lint failed — commit aborted."
+  exit 1
+fi
+
+echo "✔ Lint passed!"

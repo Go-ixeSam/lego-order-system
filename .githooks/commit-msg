@@ -1,0 +1,16 @@
+#!/bin/sh
+
+msg=$(cat "$1")
+
+pattern="^(feat|fix|docs|style|refactor|perf|test|chore|build|ci)(\\(.+\\))?: .+"
+
+if [[ ! $msg =~ $pattern ]]; then
+  echo "❌ Commit message is not valid!"
+  echo "Valid example:"
+  echo "  feat: add new catalog controller"
+  echo "  fix: wrong price calculation"
+  echo "  docs: update readme"
+  exit 1
+fi
+
+echo "✔ Commit message valid."

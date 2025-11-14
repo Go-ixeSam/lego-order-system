@@ -1,0 +1,11 @@
+# Node
+node_modules
+dist
+npm-debug.log
+.env
+
+# Java/Gradle
+.gradle
+build
+/.idea
+*.iml
